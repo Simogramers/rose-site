@@ -1,0 +1,98 @@
+/* ==========================================================
+   ROSE WEBSITE — responsive.css
+   Load order in every HTML page:  main.css → animations.css → responsive.css
+   Base design is mobile (iPhone). Everything below ENHANCES it.
+   ========================================================== */
+
+/* ---------- Very small phones (iPhone SE, 360px and below) ---------- */
+@media (max-width: 380px) {
+  :root { --pad: 20px; }
+  .wordmark-name { font-size: 1.45rem; letter-spacing: .26em; }
+  .header-tools { gap: 10px; }
+  .btn { padding: 13px 24px; }
+  .panel { padding: 36px 24px; }
+  .nav-links a { font-size: 2rem; }
+}
+
+/* ---------- Tablet (700px and up) ---------- */
+@media (min-width: 700px) {
+  :root { --header-h: 78px; }
+
+  .gallery-grid { column-count: 3; column-gap: 18px; }
+  .gallery-item { margin-bottom: 18px; }
+
+  .portrait-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .panels { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { min-height: 300px; }
+
+  .meanings { grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .meaning:last-child { border-bottom: 0; }
+
+  .envelope { width: 420px; }
+  .proposal-actions { flex-direction: row; justify-content: center; width: auto; gap: 18px; }
+  .proposal-actions .btn { min-width: 220px; }
+
+  .hero-content { max-width: 820px; }
+}
+
+/* ---------- Desktop (1000px and up) ---------- */
+@media (min-width: 1000px) {
+  .menu-toggle { display: none; }
+  .nav-links {
+    position: static; inset: auto; z-index: auto; background: none;
+    flex-direction: row; gap: 42px;
+    opacity: 1; visibility: visible;
+  }
+  .nav-links a {
+    font-family: var(--sans); font-size: .8rem; font-weight: 500; letter-spacing: .16em;
+    color: var(--ivory); padding: 6px 0; border-bottom: 1px solid transparent;
+    transition: border-color .35s var(--ease), color .35s var(--ease);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a[aria-current="page"] { font-style: normal; color: var(--gold); border-bottom-color: var(--gold); }
+
+  .hero-media img { object-position: 50% 18%; }
+  .hero-content { padding-bottom: 96px; }
+
+  .portrait-grid { grid-template-columns: 5fr 6fr; gap: 110px; }
+  .portrait-text { padding-right: 4%; }
+
+  .panels { grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; }
+  .panel { min-height: 420px; }
+  .panel-2, .panel-4 { margin-top: 56px; }
+
+  .meanings { grid-template-columns: repeat(4, 1fr); column-gap: 36px; margin-top: 70px; }
+  .meaning { border-bottom: 0; align-content: start; }
+
+  .lightbox-btn { width: 56px; height: 56px; }
+  .lightbox-prev { left: 34px; }
+  .lightbox-next { right: 34px; }
+  .lightbox-stage img, .lightbox-stage video { max-height: 80svh; }
+}
+
+/* ---------- Large screens (1400px and up) ---------- */
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
+  .gallery-grid { column-count: 4; column-gap: 22px; }
+  .gallery-item { margin-bottom: 22px; }
+}
+
+/* ---------- Phone held sideways / short screens ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .hero { min-height: 560px; }
+  .site-header { padding-left: max(var(--pad), env(safe-area-inset-left)); padding-right: max(var(--pad), env(safe-area-inset-right)); }
+  .proposal-stage { justify-content: flex-start; padding-top: 28px; padding-bottom: 28px; }
+  .ring-wrap { width: 120px; margin-bottom: 14px; }
+  .proposal-question { font-size: 2rem; }
+  .proposal-sub { font-size: 1.05rem; margin-top: 8px; }
+  .proposal-actions { margin-top: 20px; }
+  .envelope { margin-top: 50px; width: 280px; }
+}
+
+/* ---------- Touch devices: no hover effects that stick after a tap ---------- */
+@media (hover: none) {
+  .gallery-item:hover img { transform: none; }
+  .btn:hover { background: transparent; color: var(--gold); }
+  .btn-solid:hover { background: var(--rose); color: var(--ivory); }
+  .section-light .btn:hover, .section-blush .btn:hover { background: transparent; color: var(--wine); }
+}
