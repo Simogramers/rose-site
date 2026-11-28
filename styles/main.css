@@ -244,6 +244,7 @@ em, .italic { font-style: italic; }
 
 /* hidden attribute must always win over component display rules */
 [hidden] { display: none !important; }
+
 /* ---------- Portrait photos (about 9:16, iPhone) ---------- */
 .g-story img { aspect-ratio: 9 / 16; }
 .g-portrait img { aspect-ratio: 2 / 3; }
