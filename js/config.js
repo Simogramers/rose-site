@@ -15,51 +15,51 @@ const SITE_CONFIG = {
 
   /* ---------- Images (relative paths) ---------- */
   images: {
-    hero: "img/hero/dicle-hero.webp",
+    hero: "img/hero/dicle-hero.JPG",
     heroAlt: "Portrait of Dicle",
-    portrait: "img/details/dicle-detail-01.webp",
+    portrait: "img/details/dicle-detail-01.jpg",
     portraitAlt: "Editorial portrait of Dicle",
-    detail2: "img/details/dicle-detail-02.webp",
-    rose: "img/flowers/red-rose.webp",
+    rose: "img/flowers/red-rose.svg",
     roseAlt: "A red rose",
     ring: "img/proposal/engagement-ring.svg"
   },
 
   /* ---------- Gallery: 12 photos + 3 videos ----------
      type: "photo" or "video"
-     size: "large" | "tall" | "wide" | "square"
-     poster: cover image for videos
-     caption: leave "" for no caption                      */
+     size: "story" (9:16, shown in full) | "portrait" (2:3, light crop)
+     videos play by themselves, muted, in a loop
+     caption: leave "" for no caption
+     File names are case-sensitive: .JPG is not the same as .jpg        */
   gallery: [
-    { type: "photo", src: "img/gallery/dicle-01.webp", size: "large",
+    { type: "photo", src: "img/gallery/dicle-01.JPG", size: "story",
       caption: { en: "A little moment of beauty.", tr: "Küçük bir güzellik anı." } },
-    { type: "photo", src: "img/gallery/dicle-02.webp", size: "tall",
+    { type: "photo", src: "img/gallery/dicle-02.JPG", size: "portrait",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-03.webp", size: "square",
+    { type: "photo", src: "img/gallery/dicle-03.jpg", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "video", src: "img/gallery/video-01.mp4", poster: "img/gallery/video-01.webp", size: "tall",
+    { type: "video", src: "img/gallery/video-01.MOV", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-04.webp", size: "wide",
+    { type: "photo", src: "img/gallery/dicle-04.jpg", size: "story",
       caption: { en: "A rose in her own world.", tr: "Kendi dünyasında bir gül." } },
-    { type: "photo", src: "img/gallery/dicle-05.webp", size: "square",
+    { type: "photo", src: "img/gallery/dicle-05.jpg", size: "portrait",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-06.webp", size: "tall",
+    { type: "photo", src: "img/gallery/dicle-06.JPG", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "video", src: "img/gallery/video-02.mp4", poster: "img/gallery/video-02.webp", size: "wide",
+    { type: "video", src: "img/gallery/video-02.MOV", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-07.webp", size: "large",
+    { type: "photo", src: "img/gallery/dicle-07.JPG", size: "story",
       caption: { en: "Some moments deserve to stay.", tr: "Bazı anlar kalıcı olmayı hak eder." } },
-    { type: "photo", src: "img/gallery/dicle-08.webp", size: "square",
+    { type: "photo", src: "img/gallery/dicle-08.JPG", size: "portrait",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-09.webp", size: "tall",
+    { type: "photo", src: "img/gallery/dicle-09.JPG", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-10.webp", size: "wide",
+    { type: "video", src: "img/gallery/video-03.mp4", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "video", src: "img/gallery/video-03.mp4", poster: "img/gallery/video-03.webp", size: "square",
+    { type: "photo", src: "img/gallery/dicle-10.jpg", size: "story",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-11.webp", size: "tall",
+    { type: "photo", src: "img/gallery/dicle-11.JPG", size: "portrait",
       caption: { en: "", tr: "" } },
-    { type: "photo", src: "img/gallery/dicle-12.webp", size: "large",
+    { type: "photo", src: "img/gallery/dicle-12.JPG", size: "story",
       caption: { en: "", tr: "" } }
   ],
 
