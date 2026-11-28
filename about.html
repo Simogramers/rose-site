@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#35121F">
+  <meta name="robots" content="noindex, nofollow">
+  <title data-i18n="about.title">Rose</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2335121F'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23B8324A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="rose-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.5c3 0 5 2 5 4.8 0 2.8-2.2 4.9-5 4.9-2.6 0-4.4-1.8-4.4-4.1 0-2.2 1.6-3.7 3.8-3.7 1.9 0 3.2 1.3 3.2 3 0 1.6-1.2 2.6-2.6 2.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol></svg>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Home"><span class="wordmark-name" data-config="displayName" data-upper>ROSE</span><span class="wordmark-sub" data-config="recipientName">Dicle Sönmez</span></a>
+    <nav class="nav-links" id="nav" aria-label="Main">
+      <a href="index.html" data-i18n="nav.home"></a>
+      <a href="memories.html" data-i18n="nav.gallery"></a>
+      <a href="about.html" data-i18n="nav.rose" aria-current="page"></a>
+      <a href="letter.html" data-i18n="nav.letter"></a>
+    </nav>
+    <div class="header-tools"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="tr" aria-pressed="true">TR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
+  </header>
+  <main>
+    <section class="rose-stage section page-top">
+      <div class="petals" data-petals="10" aria-hidden="true"></div>
+      <div class="container center" style="position:relative">
+        <svg class="line-art draw" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path pathLength="1" d="M50 14c-14 0-24 9-24 21 0 13 10 22 24 22s24-9 24-22c0-12-10-21-24-21z"/>
+          <path pathLength="1" d="M50 22c-8 0-14 5-14 12 0 8 6 13 14 13 7 0 11-4 11-9 0-5-4-8-8-8-4 0-6 2-6 5"/>
+          <path pathLength="1" d="M30 40c-4 8 2 16 12 19"/>
+          <path pathLength="1" d="M70 40c4 8-2 16-12 19"/>
+          <path pathLength="1" d="M50 57v36"/>
+          <path pathLength="1" d="M50 78c-10-2-16-8-18-14 9 0 16 4 18 14z"/>
+          <path pathLength="1" d="M50 70c9-1 15-6 17-12-8 0-15 4-17 12z"/>
+        </svg>
+        <h1 class="reveal" style="font-size:clamp(2.2rem,8vw,4.4rem);margin-bottom:30px" data-i18n="about.title"></h1>
+        <figure class="rose-figure reveal d1"><img data-src="images.rose" data-alt="images.roseAlt" alt=""></figure>
+        <p class="rose-lead reveal d2" data-i18n="about.lead"></p>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="container">
+        <h2 class="reveal gold" style="font-style:italic" data-i18n="about.languageTitle"></h2>
+        <div class="meanings">
+        <div class="meaning reveal d0"><h3 data-i18n="about.meanings.0.title"></h3><p data-i18n="about.meanings.0.text"></p></div>
+        <div class="meaning reveal d1"><h3 data-i18n="about.meanings.1.title"></h3><p data-i18n="about.meanings.1.text"></p></div>
+        <div class="meaning reveal d2"><h3 data-i18n="about.meanings.2.title"></h3><p data-i18n="about.meanings.2.text"></p></div>
+        <div class="meaning reveal d3"><h3 data-i18n="about.meanings.3.title"></h3><p data-i18n="about.meanings.3.text"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wine center">
+      <div class="container narrow">
+        <h2 class="reveal" style="font-style:italic;margin-bottom:36px" data-i18n="about.closing"></h2>
+        <a class="btn reveal d1" href="letter.html" data-i18n="about.button"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span data-i18n="footer"></span><svg class="mini-rose" aria-hidden="true"><use href="#rose-mark"/></svg></footer>
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
