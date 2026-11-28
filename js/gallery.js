@@ -2,11 +2,17 @@
    ROSE WEBSITE — gallery.js (memories.html)
    Builds the gallery from SITE_CONFIG.gallery and runs the lightbox
    (keyboard: Esc, ← →  |  touch: swipe left / right)
+   VIDEOS: play by themselves, muted, in a loop (only while visible).
    ========================================================== */
 (function () {
   "use strict";
   const grid = document.getElementById("gallery-grid");
   if (!grid || typeof SITE_CONFIG === "undefined" || !window.RoseSite) return;
+
+  /* In the big viewer, videos also start by themselves and loop.
+     true  = start muted (the viewer has a speaker button to turn sound on)
+     false = try to start with sound (the tap that opened it allows it)   */
+  const START_MUTED = true;
 
   const R = window.RoseSite;
   const items = SITE_CONFIG.gallery || [];
@@ -20,8 +26,7 @@
   }
   const caption = function (i) { const c = items[i].caption; return (c && c[R.lang]) || ""; };
   const labelOf = function (it) { return R.labelFromSrc(it.poster || it.src); };
-
-  function thumb(it) { return it.poster || R.placeholder(labelOf(it)); }
+  const thumb = function (it) { return it.poster || R.placeholder(labelOf(it)); };
 
   function withFallback(img, it) {
     img.addEventListener("error", function () {
@@ -31,11 +36,24 @@
 
   /* ---------- Grid ---------- */
   const captions = [];
+  const gridVideos = [];
+
+  const videoWatcher = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      const v = en.target;
+      if (en.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.25 }) : null;
+
   items.forEach(function (it, i) {
-    const fig = mk("figure", "gallery-item g-" + (it.size || "tall") + (it.type === "video" ? " is-video" : "") + " reveal");
+    const fig = mk("figure", "gallery-item g-" + (it.size || "tall") + " reveal");
     const btn = mk("button");
     btn.type = "button";
     btn.dataset.index = i;
+    btn.style.position = "relative";
+
+    /* the image is always there (poster or clear placeholder) */
     const img = mk("img");
     img.loading = "lazy";
     img.decoding = "async";
@@ -43,6 +61,24 @@
     withFallback(img, it);
     img.src = it.type === "video" ? thumb(it) : it.src;
     btn.appendChild(img);
+
+    /* videos: a muted, looping video sits on top of the image */
+    if (it.type === "video") {
+      const v = mk("video");
+      v.muted = true;
+      v.setAttribute("muted", "");
+      v.loop = true;
+      v.setAttribute("playsinline", "");
+      v.setAttribute("aria-hidden", "true");
+      v.tabIndex = -1;
+      v.preload = "metadata";
+      v.src = it.src;
+      v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none";
+      btn.appendChild(v);
+      gridVideos.push(v);
+      if (videoWatcher && !R.reduced) videoWatcher.observe(v);
+    }
+
     fig.appendChild(btn);
     const cap = mk("figcaption");
     fig.appendChild(cap);
@@ -59,6 +95,15 @@
     });
   }
   updateCaptions();
+
+  function pauseGridVideos() { gridVideos.forEach(function (v) { v.pause(); }); }
+  function resumeVisibleGridVideos() {
+    if (R.reduced) return;
+    gridVideos.forEach(function (v) {
+      const r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) { const p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
 
   /* ---------- Lightbox ---------- */
   const lb = mk("div", "lightbox");
@@ -100,11 +145,15 @@
     stopVideo();
     media.textContent = "";
     let el;
-    if (it.type === "video") {
+    const isVideo = it.type === "video";
+    if (isVideo) {
       el = mk("video");
       el.controls = true;
+      el.loop = true;
+      el.muted = START_MUTED;
+      if (START_MUTED) el.setAttribute("muted", "");
       el.setAttribute("playsinline", "");
-      el.preload = "metadata";
+      el.preload = "auto";
       if (it.poster) el.poster = it.poster;
       el.src = it.src;
     } else {
@@ -116,6 +165,16 @@
     el.classList.add("lb-fade");
     media.appendChild(el);
     capEl.textContent = caption(index);
+
+    if (isVideo && !R.reduced) {
+      const p = el.play();
+      if (p && p.catch) p.catch(function () {
+        el.muted = true;
+        const q = el.play();
+        if (q && q.catch) q.catch(function () {});
+      });
+    }
+
     [index + 1, index - 1].forEach(function (n) {
       const nb = items[(n + items.length) % items.length];
       if (nb.type !== "video") { const pre = new Image(); pre.src = nb.src; }
@@ -124,9 +183,10 @@
 
   function open(i, trigger) {
     lastFocus = trigger || null;
-    show(i);
+    pauseGridVideos();
     lb.classList.add("is-open");
     document.body.style.overflow = "hidden";
+    show(i);
     closeBtn.focus({ preventScroll: true });
   }
 
@@ -135,6 +195,7 @@
     stopVideo();
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus({ preventScroll: true });
+    resumeVisibleGridVideos();
   }
 
   grid.addEventListener("click", function (e) {
