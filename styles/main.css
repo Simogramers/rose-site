@@ -241,3 +241,6 @@ em, .italic { font-style: italic; }
 
 /* utility: minimal header on proposal */
 .proposal-body .nav-links, .proposal-body .menu-toggle { display: none; }
+
+/* hidden attribute must always win over component display rules */
+[hidden] { display: none !important; }
